@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abheet Singh Babbar</title>
+<meta name="description" content="Abheet Singh Babbar, MSc Data Science student at the University of Surrey. Data analysis on public health data, built with tests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a designer-grade personal site with a calm, readable core
+   IDEA an analyst's studio at night: dark canvas, lime "signal" for every checked number, serif italics for the human voice
+   PICTURE the remap animation (33,755 neighbourhoods into 106 NHS areas) as the hero bento tile, plus a cursor spotlight and grain
+   COLOUR ink-black ground, lime #c6f432 lead, soft violet #a99bff support, peach #ffb38a for stickers; warm light mode
+   TYPE Geist (text and display), Instrument Serif italic for accents, Geist Mono for small tags
+   LAYOUT laptop: giant name left, bento of picture + stats right; phone: name, picture, buttons, stats */
+:root{color-scheme:dark;--bg:#0b0c0f;--s1:#14161b;--s2:#1c1f26;--ink:#f2f1ec;--soft:#9a9ca3;--line:#262931;--lime:#c6f432;--limeink:#c6f432;--vio:#a99bff;--peach:#ffb38a;--onlime:#0b0c0f;--grain:.07}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f3f2ed;--s1:#ffffff;--s2:#ebe9e2;--ink:#0b0c0f;--soft:#5d5f66;--line:#dcdad2;--limeink:#4a6a00;--vio:#5a46e0;--grain:.045}}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f2ed;--s1:#ffffff;--s2:#ebe9e2;--ink:#0b0c0f;--soft:#5d5f66;--line:#dcdad2;--limeink:#4a6a00;--vio:#5a46e0;--grain:.045}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:var(--grain);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.02;margin:0}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+h2{font-size:clamp(38px,5.4vw,68px);max-width:15ch}
+h3{font-size:clamp(24px,2.4vw,30px);line-height:1.12;letter-spacing:-.025em}
+p{margin:0 0 1em;max-width:64ch}
+.soft{color:var(--soft)}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px}
+.hl{color:var(--limeink)}
+.spot{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--mx,70%) var(--my,20%),color-mix(in srgb,var(--lime) 9%,transparent),transparent 70%)}
+main,nav,footer{position:relative;z-index:1}
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:20;padding:0 max(5vw,16px);margin-top:12px}
+nav .wrap{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:color-mix(in srgb,var(--s1) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 18px}
+.logo{font-weight:700;font-size:18px;text-decoration:none;margin-right:auto;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+nav a.l{text-decoration:none;font-weight:500;font-size:14.5px;padding:9px 14px;border-radius:999px;transition:background .2s}
+nav a.l:hover{background:var(--s2)}
+nav a.cta{background:var(--lime);color:var(--onlime)}
+nav a.cta:hover{background:var(--lime);filter:brightness(1.08)}
+.hero{padding-top:clamp(36px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,3.5vw,48px);align-items:stretch}
+.hero h1{font-size:clamp(60px,9.2vw,138px);line-height:.88;letter-spacing:-.055em;margin:22px 0 26px}
+.hero h1 .serif{display:block;font-size:.62em;letter-spacing:-.02em;color:var(--soft);margin-top:.12em}
+.chip{display:inline-flex;align-items:center;gap:9px;font-weight:500;font-size:14px;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--s1)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--lime) 60%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.lede{font-size:clamp(18px,1.55vw,21px);line-height:1.5;margin:0 0 28px;max-width:34em}
+.lede .serif{font-size:1.18em}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15.5px;text-decoration:none;border:1px solid var(--line);background:var(--s1);transition:transform .2s,background .2s;cursor:pointer;color:var(--ink);font-family:inherit}
+.btn:hover{transform:translateY(-2px);background:var(--s2)}
+.btn.lime{background:var(--lime);color:var(--onlime);border-color:transparent}
+.btn.lime:hover{background:var(--lime);filter:brightness(1.06)}
+.btn svg{width:16px;height:16px}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(280px,1fr) auto;gap:12px}
+.tile{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.tile.pic{grid-column:1/-1;padding:0;min-height:300px;background:radial-gradient(120% 90% at 80% 0%,color-mix(in srgb,var(--vio) 22%,var(--s1)),var(--s1) 60%)}
+.tile.pic canvas{position:absolute;inset:0;width:100%;height:100%}
+.pic .ov{position:absolute;left:16px;bottom:14px;right:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;pointer-events:none}
+.pic .ov b{display:block;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.04em;line-height:1;font-weight:600}
+.pic .ov span{font-size:13.5px;color:var(--soft)}
+.pic button{pointer-events:auto;font:500 13.5px Geist,sans-serif;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--ink);min-height:38px;padding:0 14px;cursor:pointer;backdrop-filter:blur(8px)}
+.pic .tag{position:absolute;top:14px;left:16px}
+.tile .num{font-size:clamp(40px,4vw,56px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.tile .lab{font-size:14px;color:var(--soft);margin-top:8px;line-height:1.4}
+.tile.l{background:var(--lime);color:var(--onlime);border-color:transparent}
+.tile.l .lab{padding-right:58px;color:color-mix(in srgb,var(--onlime) 72%,var(--lime))}
+.sticker{position:absolute;right:-8px;top:-8px;width:104px;height:104px;pointer-events:none}
+.sticker text{font:600 10.5px "Geist Mono",monospace;letter-spacing:.14em;fill:var(--onlime)}
+.sticker .rot{transform-origin:52px 52px;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding-block:18px;position:relative;z-index:1;margin-top:clamp(40px,5vw,72px)}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite}
+.marquee span{font-size:clamp(22px,2.4vw,32px);font-weight:500;letter-spacing:-.03em;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.marquee span::after{content:"✦";color:var(--limeink);font-size:.6em}
+.marquee span:nth-child(3n) {font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:48px}
+.sec-head p{margin:0;font-size:18px}
+.kicker{display:inline-flex;gap:8px;align-items:center;color:var(--soft);margin-bottom:18px}
+.kicker::before{content:"";width:22px;height:1px;background:currentColor}
+.projects{display:grid;gap:16px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);background:var(--s1);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.4vw,44px);transition:border-color .3s,transform .3s}
+.proj:hover{border-color:color-mix(in srgb,var(--lime) 45%,var(--line));transform:translateY(-3px)}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--s2)}
+.pill.v{background:color-mix(in srgb,var(--vio) 18%,var(--s1));border-color:color-mix(in srgb,var(--vio) 35%,transparent)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 20px}
+.tags span{font:500 12.5px "Geist Mono",monospace;padding:5px 10px;border-radius:8px;background:var(--s2);color:var(--soft)}
+.proj ul{margin:0 0 24px;padding:0;list-style:none;max-width:62ch}
+.proj li{margin-bottom:10px;padding-left:22px;position:relative}
+.proj li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--limeink)}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.4vw,28px);align-self:start}
+.panel h4{font:600 16px/1.35 Geist,sans-serif;margin:0 0 18px}
+.row{display:grid;grid-template-columns:8em minmax(0,1fr) 3.6em;gap:12px;align-items:center;margin-bottom:12px;font-size:15px}
+.row .bar{height:28px;background:var(--s2);border-radius:8px;overflow:hidden}
+.row .bar i{display:block;height:100%;background:var(--vio);border-radius:8px}
+.row.hot .bar i{background:var(--lime)}
+.row b{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.note{font-size:14px;color:var(--soft);margin:16px 0 0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:10px}
+.duo b{display:block;font-size:clamp(44px,5vw,64px);letter-spacing:-.05em;line-height:1;font-weight:600}
+.duo b.hl{color:var(--limeink)}
+.trk{position:relative;height:58px;margin:10px 4px 4px}
+.trk .ln{position:absolute;left:0;right:0;top:27px;height:2px;background:var(--line)}
+.trk .seg{position:absolute;top:24px;height:8px;background:linear-gradient(90deg,var(--lime),var(--vio));border-radius:4px}
+.trk .dot{position:absolute;top:18px;width:20px;height:20px;border-radius:50%;margin-left:-10px;border:3px solid var(--bg)}
+.trk .t{position:absolute;top:44px;font-size:12.5px;transform:translateX(-50%);white-space:nowrap;color:var(--soft)}
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end;height:170px;border-bottom:1px solid var(--line);margin:28px 0 10px}
+.cv div{background:var(--vio);border-radius:10px 10px 2px 2px;position:relative}
+.cv div.r{background:var(--peach)}
+.cv span{position:absolute;bottom:calc(100% + 6px);left:0;right:0;text-align:center;font-size:14px;font-weight:600}
+.cvl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;font-size:14px;text-align:center;color:var(--soft)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:28px;position:relative;overflow:hidden}
+.step .n{font-family:"Instrument Serif",serif;font-style:italic;font-size:64px;line-height:1;color:var(--limeink);margin-bottom:18px;display:block}
+.step h3{margin-bottom:10px}
+.step p{margin:0;color:var(--soft)}
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,80px);align-items:start}
+.bigstat{background:var(--lime);color:var(--onlime);border-radius:28px;padding:clamp(24px,3vw,36px);margin-top:32px;position:relative;overflow:hidden}
+.bigstat b{display:block;font-size:clamp(88px,12vw,160px);letter-spacing:-.06em;line-height:.85;font-weight:600}
+.bigstat p{margin:14px 0 22px;font-weight:500}
+.bigstat .m{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px 12px;align-items:center;font-size:14px;font-weight:500}
+.bigstat .m div{height:18px;border-radius:6px;background:var(--onlime)}
+.bigstat .m div.a{width:15%}
+.timeline{border-left:1px solid var(--line);padding-left:28px}
+.job{position:relative;padding-bottom:34px}
+.job::before{content:"";position:absolute;left:-34px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--limeink)}
+.job:first-child::before{background:var(--lime)}
+.job header{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px}
+.job .when{white-space:nowrap;color:var(--soft)}
+.job ul{margin:0;padding-left:20px}
+.job li{margin-bottom:7px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cols>div{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:28px}
+.cols h3{margin-bottom:18px}
+.edu{list-style:none;margin:0;padding:0}
+.edu li{margin-bottom:16px;line-height:1.45}
+.edu li:last-child{margin-bottom:0}
+.edu b{display:block;font-weight:600}
+.sg{margin-bottom:16px}
+.sg b{display:block;font-size:14.5px;margin-bottom:8px;font-weight:600}
+.sg .tags{margin:0}
+.contact .box{background:var(--lime);color:var(--onlime);border-radius:36px;padding:clamp(28px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(50px,8vw,112px);max-width:11ch;line-height:.92;letter-spacing:-.055em}
+.contact h2 .serif{font-weight:400}
+.links{display:grid;border-top:1px solid color-mix(in srgb,var(--onlime) 40%,transparent)}
+.links a,.links div{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--onlime) 25%,transparent);text-decoration:none;font-weight:600}
+.links span:last-child{font-weight:500;overflow-wrap:anywhere}
+.links a:hover span:first-child{text-decoration:underline;text-underline-offset:4px}
+.copy{font:600 15px Geist,sans-serif;background:var(--onlime);color:var(--lime);border:0;border-radius:999px;min-height:48px;padding:0 22px;cursor:pointer;margin-top:24px}
+footer{font-size:14px;padding-block:28px 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft)}
+@media(max-width:960px){.hero .wrap,.proj,.exp,.sec-head,.contact .box{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols>div:last-child{grid-column:1/-1}}
+@media(max-width:600px){nav a.l.x{display:none}nav .wrap{padding-left:14px}.cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:6.4em minmax(0,1fr) 3.2em;font-size:14px}.tile.pic{min-height:280px}.sticker{width:84px;height:84px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee .track,.sticker .rot,.chip i{animation:none}.btn,.proj{transition:none}}
+</style>
+</head>
+<body>
+<div class="spot" id="spot"></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>abheet</a>
+  <a class="l x" href="#work">Work</a>
+  <a class="l x" href="#experience">Experience</a>
+  <a class="l x" href="#about">About</a>
+  <a class="l cta" href="#contact">Say hello</a>
+</div></nav>
+
+<main>
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <span class="chip"><i></i>Open to a 12-month data analyst placement, 2027</span>
+    <h1>Abheet Singh Babbar<span class="serif">checks the numbers twice.</span></h1>
+    <p class="lede">I turn messy public data into answers people can act on, and I <span class="serif hl">test the pipeline</span> before I trust the chart. MSc Data Science at the University of Surrey, with a background in test automation.</p>
+    <div class="btns">
+      <a class="btn lime" href="#work">See the projects <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn" href="https://www.linkedin.com/in/abheet-singh-babbar-b0a055238" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="bento">
+    <div class="tile pic" id="fig">
+      <canvas id="cv" role="img" aria-label="Small dots, each a group of neighbourhoods, gather into 106 circles, one per NHS area."></canvas>
+      <span class="pill tag mono">project 01 · the remap</span>
+      <div class="ov"><div><b>33,755 → 106</b><span>neighbourhoods regrouped into NHS areas</span></div><button type="button" id="replay">Replay</button></div>
+    </div>
+    <div class="tile l">
+      <svg class="sticker" viewBox="0 0 104 104" aria-hidden="true"><defs><path id="c" d="M52 52m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs><g class="rot"><text><textPath href="#c">FULL-TIME OFFER · TWINLINE ·</textPath></text></g></svg>
+      <div class="num">−85%</div><div class="lab">testing time for a whole QA team, from a framework I built</div>
+    </div>
+    <div class="tile">
+      <div class="num">19</div><div class="lab">automated tests behind one dashboard, because charts can lie</div>
+    </div>
+  </div>
+</div></header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="kicker mono">Selected work</div><h2>Children’s mental health, <span class="serif">three ways</span></h2></div>
+    <p class="soft">One public question, looked at as inequality, as demand and as prediction. Built on NHS England, OHID and ONS open data, with code and tests on GitHub. Each project says plainly where its method stops working.</p>
+  </div>
+  <div class="projects">
+  <article class="proj">
+    <div>
+      <div class="ptop"><span class="pill v">01 · Inequalities</span><span class="mono soft">Nov 2026</span></div>
+      <h3>Who gets access to services, and who doesn’t</h3>
+      <div class="tags"><span>Python</span><span>DuckDB SQL</span><span>GeoPandas</span><span>statsmodels</span><span>Streamlit</span></div>
+      <ul>
+        <li>Built a Python and SQL pipeline joining NHS, deprivation and geographic data, mapping 33,755 neighbourhoods to 106 local NHS areas after the 2026 boundary changes.</li>
+        <li>Found a 3.5-fold gap in estimated access rates between areas.</li>
+        <li>Used funnel plots, negative-binomial regression and the slope index of inequality. Age-standardised access was 34% higher in the most deprived fifth of neighbourhoods than in the least.</li>
+        <li>Delivered an interactive dashboard with maps and area comparisons, backed by 19 automated tests.</li>
+      </ul>
+      <a class="btn" href="https://github.com/Abheetsbabbar" target="_blank" rel="noopener">Code on GitHub</a>
+    </div>
+    <div class="panel">
+      <h4>Age-standardised access, relative to White children</h4>
+      <div class="row"><span>White</span><div class="bar"><i style="width:100%"></i></div><b>1.00×</b></div>
+      <div class="row hot"><span>Black</span><div class="bar"><i style="width:66%"></i></div><b>0.66×</b></div>
+      <div class="row hot"><span>Asian</span><div class="bar"><i style="width:43%"></i></div><b>0.43×</b></div>
+      <h4 style="margin-top:28px">Gap between areas in estimated access</h4>
+      <div class="row"><span>Lowest area</span><div class="bar"><i style="width:28.6%"></i></div><b>1×</b></div>
+      <div class="row hot"><span>Highest area</span><div class="bar"><i style="width:100%"></i></div><b>3.5×</b></div>
+      <p class="note">These gaps show where unequal access needs investigating. They are not a verdict on any one area.</p>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div>
+      <div class="ptop"><span class="pill v">02 · Forecasting</span><span class="mono soft">Nov 2026</span></div>
+      <h3>How many referrals are coming next year</h3>
+      <div class="tags"><span>Python</span><span>DuckDB SQL</span><span>ETS</span><span>SARIMAX</span><span>Monte Carlo</span></div>
+      <ul>
+        <li>Forecast monthly referrals in England from 53 months of NHS data, projecting about 1.3 million over 12 months.</li>
+        <li>Compared ETS, SARIMAX and regression models and reconciled forecasts across four age groups.</li>
+        <li>Built a simulation to compare capacity and prioritisation scenarios for a waiting list of about 280,000 referrals, and reported its limits after benchmarking it against a no-change forecast.</li>
+      </ul>
+      <a class="btn" href="https://github.com/Abheetsbabbar" target="_blank" rel="noopener">Code on GitHub</a>
+    </div>
+    <div class="panel">
+      <h4>Average forecast error, 18 rolling backtests</h4>
+      <div class="duo">
+        <div><b>5.4%</b><span class="soft">seasonal benchmark</span></div>
+        <div><b class="hl">4.0%</b><span class="soft">my best model</span></div>
+      </div>
+      <div class="trk" aria-hidden="true">
+        <div class="ln"></div>
+        <div class="seg" style="left:40%;width:14%"></div>
+        <div class="dot" style="left:54%;background:var(--vio)"></div>
+        <div class="dot" style="left:40%;background:var(--lime)"></div>
+        <span class="t" style="left:0;transform:none">0%</span>
+        <span class="t" style="left:50%">5%</span>
+        <span class="t" style="left:100%;transform:translateX(-100%)">10%</span>
+      </div>
+      <p class="note">About a quarter less error than the benchmark, tested the honest way: each backtest only saw the past.</p>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div>
+      <div class="ptop"><span class="pill v">03 · Machine learning</span><span class="mono soft">Nov 2026</span></div>
+      <h3>What explains youth self-harm admissions, and where models fail</h3>
+      <div class="tags"><span>scikit-learn</span><span>LightGBM</span><span>SHAP</span><span>nested CV</span><span>spatial CV</span></div>
+      <ul>
+        <li>Compared Poisson regression, random forest and LightGBM across 150 English councils and 23 social indicators. The best model explained 37% of variation (Poisson deviance) in nested cross-validation.</li>
+        <li>Showed that tree models fell below a national-average baseline on unseen regions, so standard validation overstated how well they generalise. Documented the limits in a model card.</li>
+        <li>Explained predictions with SHAP, flagged 6 councils for follow-up with observed-versus-expected analysis, and audited errors: a regional bias, but no evidence of a deprivation bias.</li>
+      </ul>
+      <a class="btn" href="https://github.com/Abheetsbabbar" target="_blank" rel="noopener">Code on GitHub</a>
+    </div>
+    <div class="panel">
+      <h4>The same models, judged two ways</h4>
+      <div class="cv" aria-hidden="true">
+        <div style="height:74%"><span>37% explained</span></div>
+        <div class="r" style="height:6%"><span>below baseline</span></div>
+      </div>
+      <div class="cvl"><span>Standard nested CV</span><span>Held-out regions</span></div>
+      <p class="note">Bar heights are illustrative. The finding is the point: a model that looks good in standard testing can still fail somewhere new, so I test for that too.</p>
+    </div>
+  </article>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="kicker mono">How I work</div><h2>A tester’s habits, <span class="serif">an analyst’s questions</span></h2></div>
+    <p class="soft">Testing taught me to ask “how could this be wrong?” before “what does this show?”. That habit runs through every project above.</p>
+  </div>
+  <div class="how">
+    <div class="step"><span class="n">i.</span><h3>Start with the question</h3><p>Who is missing out, how much demand is coming, what drives the numbers. The question decides the data, not the other way round.</p></div>
+    <div class="step"><span class="n">ii.</span><h3>Test the pipeline</h3><p>Schema checks with pandera, unit tests with pytest, and GitHub Actions running them on every change, so a broken join never reaches a chart.</p></div>
+    <div class="step"><span class="n">iii.</span><h3>Report the limits</h3><p>Benchmarks, backtests, held-out regions and model cards. A result is only useful when you know where it stops being true.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="experience" style="padding-top:0"><div class="wrap exp">
+  <div>
+    <div class="kicker mono">Experience</div>
+    <h2>Before data, I made code <span class="serif">prove itself</span></h2>
+    <div class="bigstat">
+      <b>−85%</b>
+      <p>testing time for Twinline’s whole QA team, after the automation framework I built</p>
+      <div class="m" aria-hidden="true"><span>Before</span><div></div><span>After</span><div class="a"></div></div>
+    </div>
+  </div>
+  <div class="timeline">
+    <div class="job">
+      <header><h3>SDET Intern, Twinline Business Solutions</h3><span class="when mono">Jan – Jul 2026 · Gurgaon</span></header>
+      <ul>
+        <li>Created the company’s entire automation framework, with reusable Selenium and TestNG components and centralised result reporting.</li>
+        <li>Automated report validation, download checks and navigation flows for the Finpage Financial Management System in Java, Selenium WebDriver and TestNG, using a Page Object Model.</li>
+        <li>Ran tests in parallel across production servers for release validation, plus Android testing with Appium.</li>
+        <li>Received a full-time offer from the company.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <header><h3>Inventory Management System</h3><span class="when mono">2023 · Project</span></header>
+      <ul><li>Built a Java and MySQL inventory and billing application, validating database records with SQL queries.</li></ul>
+    </div>
+    <div class="job">
+      <header><h3>Software Development Training, Solitaire Infosys</h3><span class="when mono">May – Jun 2021 · Mohali</span></header>
+      <ul><li>Built a virtual assistant using Python and NLP concepts.</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="about" style="padding-top:0"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="kicker mono">About</div><h2>The <span class="serif">fine print</span></h2></div>
+    <p class="soft">Education, the tools I reach for, and a few things from outside the notebook.</p>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Education</h3>
+      <ul class="edu">
+        <li><b>MSc Data Science with Professional Placement Year</b>University of Surrey, Sep 2026 – Sep 2028<br><span class="soft">Statistical Data Science, Machine Learning, Database Systems and BI, Business Analytics with Data Visualisation, Cloud Computing, Research Ethics and Security</span></li>
+        <li><b>BTech Computer Science Engineering</b>Guru Nanak Dev University, Amritsar, 2022–2026 · CGPA 7.57</li>
+        <li><b>Diploma in Computer Science Engineering</b>Mehr Chand Polytechnic, 2019–2022 · 80%</li>
+        <li><b>Diploma in Graphics and Web Design</b>Guru Nanak Dev University, 2022</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Toolkit</h3>
+      <div class="sg"><b>Languages</b><div class="tags"><span>Python</span><span>SQL</span><span>Java</span><span>JavaScript</span></div></div>
+      <div class="sg"><b>Analysis and modelling</b><div class="tags"><span>pandas</span><span>NumPy</span><span>scikit-learn</span><span>LightGBM</span><span>SHAP</span><span>statsmodels</span><span>forecasting</span><span>regression</span><span>hypothesis tests</span></div></div>
+      <div class="sg"><b>Data and visualisation</b><div class="tags"><span>DuckDB</span><span>MySQL</span><span>Oracle</span><span>Streamlit</span><span>Plotly</span><span>Matplotlib</span><span>GeoPandas</span></div></div>
+      <div class="sg"><b>Quality and delivery</b><div class="tags"><span>pytest</span><span>pandera</span><span>GitHub Actions</span><span>Selenium</span><span>TestNG</span><span>Appium</span><span>Git</span><span>Maven</span><span>JIRA</span></div></div>
+    </div>
+    <div>
+      <h3>Outside the notebook</h3>
+      <ul class="edu">
+        <li><b>Most Innovative Idea Award</b>For VIZAR, an augmented reality prototype, Feb 2024</li>
+        <li><b>Founding member, Escape Club</b>Co-founded the club and organised activities for 50+ members, Feb 2024</li>
+        <li><b>Based in Guildford, Surrey</b>Studying at the University of Surrey</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact" style="padding-top:0"><div class="wrap"><div class="box">
+  <div>
+    <h2>Got data that needs <span class="serif">a second look?</span></h2>
+    <button class="copy" type="button" id="copy">Copy my email</button>
+  </div>
+  <div class="links">
+    <a href="mailto:abheetuk@gmail.com"><span>Email</span><span>abheetuk@gmail.com</span></a>
+    <a href="https://www.linkedin.com/in/abheet-singh-babbar-b0a055238" target="_blank" rel="noopener"><span>LinkedIn</span><span>abheet-singh-babbar ↗</span></a>
+    <a href="https://github.com/Abheetsbabbar" target="_blank" rel="noopener"><span>GitHub</span><span>Abheetsbabbar ↗</span></a>
+    <div><span>Available</span><span>12-month placement, 2027</span></div>
+  </div>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="wrap"><span>© 2026 Abheet Singh Babbar</span><span id="clock">Guildford, UK</span><span>Every number here comes from real work</span></div></footer>
+
+<script>
+{
+  const skills=['Python','SQL','Forecasting','DuckDB','pytest','Statistics','Streamlit','LightGBM','Data quality','GeoPandas','SHAP','Dashboards'];
+  const mq=document.getElementById('mq');mq.innerHTML=[...skills,...skills].map(s=>`<span>${s}</span>`).join('');
+  const spot=document.getElementById('spot');
+  addEventListener('pointermove',e=>{spot.style.setProperty('--mx',e.clientX+'px');spot.style.setProperty('--my',e.clientY+'px');},{passive:true});
+  const clock=document.getElementById('clock');
+  const tick=()=>{try{clock.textContent='Guildford, UK · '+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'}).format(new Date());}catch(e){}};
+  tick();setInterval(tick,30000);
+  const copy=document.getElementById('copy');
+  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('abheetuk@gmail.com');copy.textContent='Copied';}catch(e){copy.textContent='abheetuk@gmail.com';}setTimeout(()=>copy.textContent='Copy my email',2400);});
+
+  const fig=document.getElementById('fig'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N=1777,A=106;
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  let pts=[],areas=[],t0=0,raf=0,W=0,H=0;
+  const col=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function build(){
+    seed=7;W=fig.clientWidth;H=fig.clientHeight;
+    const dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const top=48,bot=70,h=Math.max(80,H-top-bot);
+    const cols=Math.max(8,Math.round(Math.sqrt(A*W/h))),rows=Math.ceil(A/cols);
+    const cw=W/cols,ch=h/rows;areas=[];
+    for(let i=0;i<A;i++){const c=i%cols,r=Math.floor(i/cols);
+      areas.push({x:cw*(c+.5)+(rnd()-.5)*cw*.25,y:top+ch*(r+.5)+(rnd()-.5)*ch*.25,n:0,w:.4+rnd()*1.2});}
+    const tw=areas.reduce((s,a)=>s+a.w,0);pts=[];
+    for(let i=0;i<N;i++){let x=rnd()*tw,k=0;while(k<A-1&&(x-=areas[k].w)>0)k++;
+      areas[k].n++;pts.push({sx:rnd()*W,sy:rnd()*H,a:k,ang:rnd()*6.283,rr:rnd(),d:rnd()*.35});}
+    const R=Math.min(cw,ch)*.42;
+    areas.forEach(a=>{a.r=Math.max(4,R*Math.sqrt(a.n/(N/A))*.6);});
+    const s=[...areas].sort((p,q)=>p.n-q.n);s[0].hot=s[A-1].hot=true;
+  }
+  const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+  function frame(now){
+    const T=reduce?1:Math.min(1,(now-t0)/2600);
+    const ink=col('--soft'),lime=col('--lime'),vio=col('--vio');
+    ctx.clearRect(0,0,W,H);
+    const k=Math.max(0,(T-.75)/.25);
+    if(k>0)areas.forEach(a=>{ctx.beginPath();ctx.arc(a.x,a.y,a.r+4,0,6.283);ctx.strokeStyle=a.hot?lime:vio;ctx.globalAlpha=k*(a.hot?1:.4);ctx.lineWidth=a.hot?2:1;ctx.stroke();});
+    ctx.globalAlpha=1;
+    pts.forEach(p=>{const a=areas[p.a];const q=ease(Math.min(1,Math.max(0,(T-p.d)/(1-p.d))));
+      const tx=a.x+Math.cos(p.ang)*a.r*Math.sqrt(p.rr),ty=a.y+Math.sin(p.ang)*a.r*Math.sqrt(p.rr);
+      ctx.fillStyle=a.hot&&q>.9?lime:ink;ctx.fillRect(p.sx+(tx-p.sx)*q-1.2,p.sy+(ty-p.sy)*q-1.2,2.4,2.4);});
+    if(T<1)raf=requestAnimationFrame(frame);
+  }
+  function play(){cancelAnimationFrame(raf);build();t0=performance.now();raf=requestAnimationFrame(frame);}
+  const ro=new ResizeObserver(()=>{cancelAnimationFrame(raf);build();t0=-1e9;raf=requestAnimationFrame(frame);});
+  ro.observe(fig);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{t0=-1e9;raf=requestAnimationFrame(frame);});
+  document.getElementById('replay').addEventListener('click',play);
+  setTimeout(play,300);
+}
+</script>
+</body>
+</html>
