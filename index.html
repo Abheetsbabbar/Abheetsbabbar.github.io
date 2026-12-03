@@ -159,6 +159,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 @media(max-width:860px){.hero .wrap,.contact .box{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.how,.extra{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav a.l.x{display:none}.cards,.skills{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr);row-gap:0;padding-top:0;padding-left:30px;border-left:2px solid var(--line);margin-left:8px}.node{padding-bottom:22px}.node::before{top:2px;left:-40px}.pic{min-height:380px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee .track,.sticker .rot,.chip i{animation:none}.btn,.card{transition:none}}
+.card{text-decoration:none;color:inherit}
+.card .k{align-items:baseline}
+.card h3{font-size:24px}
+.kn{font-size:30px;letter-spacing:-.04em;color:var(--limeink);font-weight:600}
+.viz{height:170px}
+.ring p b{font-size:34px;letter-spacing:-.04em;margin:0}
+.tl .node b{font-size:19px}
+.node .badge{display:table}
+.cloud{display:flex;flex-wrap:wrap;gap:10px}
+.cloud span{font-size:16px;font-weight:500;padding:10px 16px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,var(--s1));border:1px solid color-mix(in srgb,var(--c) 32%,transparent)}
+.extra{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.stat .sticker{display:none}.stat.l span{padding-right:0}}
+@media(max-width:600px){.extra{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -193,13 +206,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <main>
 <header class="band hero" id="top"><div class="wrap">
   <div>
-    <span class="chip"><i></i>Open to a 12-month placement, 2027</span>
+    <span class="chip"><i></i>Open to placements · 2027</span>
     <h1>Abheet Singh Babbar</h1>
     <p class="role">Data analyst <span class="serif">who tests everything.</span></p>
     <div class="facts">
-      <span><svg><use href="#i-cap"/></svg>MSc Data Science, Surrey</span>
+      <span><svg><use href="#i-cap"/></svg>MSc Data Science · Surrey</span>
       <span><svg><use href="#i-pin"/></svg>Guildford, UK</span>
-      <span><svg><use href="#i-check"/></svg>Ex-SDET</span>
     </div>
     <div class="btns">
       <a class="btn lime" href="#work">See my work <svg><use href="#i-arrow"/></svg></a>
@@ -208,62 +220,41 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
   <div class="tile pic" id="fig">
     <canvas id="cv" role="img" aria-label="Small dots, each a group of neighbourhoods, gather into 106 circles, one per NHS area."></canvas>
-    <span class="tag mono">project 01 · the remap</span>
-    <div class="ov"><div><b>33,755 → 106</b><span>neighbourhoods regrouped into NHS areas</span></div><button type="button" id="replay">Replay</button></div>
+    <div class="ov"><div><b>33,755 → 106</b><span>neighbourhoods → NHS areas</span></div><button type="button" id="replay">Replay</button></div>
   </div>
 </div></header>
 
 <section class="band" style="padding-top:0"><div class="wrap stats">
-  <div class="stat l"><svg class="ic"><use href="#i-bolt"/></svg><b>−85%</b><span>QA testing time, from my framework</span>
+  <div class="stat l"><svg class="ic"><use href="#i-bolt"/></svg><b>−85%</b><span>QA testing time</span>
     <svg class="sticker" viewBox="0 0 92 92" aria-hidden="true"><defs><path id="c" d="M46 46m-32 0a32 32 0 1 1 64 0a32 32 0 1 1-64 0"/></defs><g class="rot"><text><textPath href="#c">FULL-TIME OFFER · TWINLINE ·</textPath></text></g></svg></div>
-  <div class="stat"><svg class="ic" style="color:var(--vio)"><use href="#i-db"/></svg><b>3</b><span>NHS open-data projects</span></div>
-  <div class="stat"><svg class="ic" style="color:var(--limeink)"><use href="#i-check"/></svg><b>19</b><span>automated tests on one dashboard</span></div>
-  <div class="stat"><svg class="ic" style="color:var(--peach)"><use href="#i-trend"/></svg><b>−26%</b><span>forecast error vs benchmark</span></div>
+  <div class="stat"><svg class="ic" style="color:var(--vio)"><use href="#i-db"/></svg><b>3</b><span>NHS data projects</span></div>
+  <div class="stat"><svg class="ic" style="color:var(--limeink)"><use href="#i-check"/></svg><b>19</b><span>automated tests</span></div>
+  <div class="stat"><svg class="ic" style="color:var(--peach)"><use href="#i-trend"/></svg><b>−26%</b><span>forecast error</span></div>
 </div></section>
 
 <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
 
 <section class="band" id="work"><div class="wrap">
-  <div class="head"><h2>Selected work</h2><span class="soft">Children’s mental health · NHS, OHID and ONS data · Nov 2026</span></div>
+  <h2>Work</h2>
   <div class="cards">
-
-    <article class="card">
+    <a class="card" href="https://github.com/Abheetsbabbar" target="_blank" rel="noopener">
       <div class="viz" aria-label="Access relative to White children: Black 0.66, Asian 0.43">
-        <span class="cap">Access vs White children</span>
         <div class="hb"><span>White</span><i style="width:100%"></i><b>1.00×</b></div>
         <div class="hb hot"><span>Black</span><i style="width:66%"></i><b>0.66×</b></div>
         <div class="hb hot"><span>Asian</span><i style="width:43%"></i><b>0.43×</b></div>
       </div>
-      <div class="k"><span class="pill">Inequalities</span><span class="mono soft">01</span></div>
-      <h3>Who gets access to services</h3>
-      <p class="out">Found a <b>3.5× gap</b> in access between NHS areas, with an interactive map dashboard.</p>
-      <details><summary>How I did it</summary><ul>
-        <li>Mapped 33,755 neighbourhoods to 106 NHS areas after the 2026 boundary changes.</li>
-        <li>Funnel plots, negative-binomial regression, slope index of inequality.</li>
-        <li>Most deprived fifth had 34% higher age-standardised access than the least.</li>
-        <li>19 automated tests behind the Streamlit dashboard.</li></ul></details>
-      <div class="tags"><span>Python</span><span>DuckDB</span><span>GeoPandas</span><span>Streamlit</span></div>
-      <div class="foot"><a class="go" href="https://github.com/Abheetsbabbar" target="_blank" rel="noopener">View code <svg width="14" height="14"><use href="#i-arrow"/></svg></a></div>
-    </article>
-
-    <article class="card">
+      <div class="k"><h3>Access gaps</h3><b class="kn">3.5×</b></div>
+      <div class="tags"><span>Python</span><span>DuckDB</span><span>Streamlit</span></div>
+    </a>
+    <a class="card" href="https://github.com/Abheetsbabbar" target="_blank" rel="noopener">
       <div class="viz" aria-label="Average forecast error: benchmark 5.4 percent, my model 4.0 percent">
-        <span class="cap">Average forecast error, 18 backtests</span>
         <div class="vb"><div style="height:78%"><b>5.4%</b></div><div class="hot" style="height:58%"><b>4.0%</b></div></div>
-        <div class="vbl"><span>Benchmark</span><span>My model</span></div>
+        <div class="vbl"><span>Benchmark</span><span>Mine</span></div>
       </div>
-      <div class="k"><span class="pill">Forecasting</span><span class="mono soft">02</span></div>
-      <h3>Referrals coming next year</h3>
-      <p class="out">Projected <b>~1.3M referrals</b> and simulated a 280k waiting list under different capacity plans.</p>
-      <details><summary>How I did it</summary><ul>
-        <li>53 months of NHS data; ETS, SARIMAX and regression compared.</li>
-        <li>Forecasts reconciled across four age groups.</li>
-        <li>Monte Carlo simulation, benchmarked against a no-change forecast, limits reported.</li></ul></details>
-      <div class="tags"><span>Python</span><span>SARIMAX</span><span>ETS</span><span>Monte Carlo</span></div>
-      <div class="foot"><a class="go" href="https://github.com/Abheetsbabbar" target="_blank" rel="noopener">View code <svg width="14" height="14"><use href="#i-arrow"/></svg></a></div>
-    </article>
-
-    <article class="card">
+      <div class="k"><h3>Referral forecast</h3><b class="kn">1.3M</b></div>
+      <div class="tags"><span>SARIMAX</span><span>ETS</span><span>Monte Carlo</span></div>
+    </a>
+    <a class="card" href="https://github.com/Abheetsbabbar" target="_blank" rel="noopener">
       <div class="viz">
         <div class="ring">
           <svg viewBox="0 0 120 120" aria-label="37 percent of variation explained">
@@ -271,53 +262,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
             <circle cx="60" cy="60" r="48" fill="none" stroke="var(--lime)" stroke-width="14" stroke-linecap="round" stroke-dasharray="111.6 301.6" transform="rotate(-90 60 60)"/>
             <text x="60" y="68" text-anchor="middle" fill="var(--ink)" style="font:600 26px Geist,sans-serif;letter-spacing:-1px">37%</text>
           </svg>
-          <p><b>Variation explained</b><span class="soft">150 councils, 23 social indicators</span></p>
+          <p><b>150</b><span class="soft">councils</span></p>
         </div>
       </div>
-      <div class="k"><span class="pill">Machine learning</span><span class="mono soft">03</span></div>
-      <h3>What drives youth self-harm admissions</h3>
-      <p class="out">Showed standard validation <b>overstated</b> how well models work on new regions.</p>
-      <details><summary>How I did it</summary><ul>
-        <li>Poisson regression, random forest and LightGBM with nested and spatial CV.</li>
-        <li>SHAP explanations; 6 councils flagged for follow-up.</li>
-        <li>Error audit: regional bias found, no evidence of deprivation bias. Model card written.</li></ul></details>
-      <div class="tags"><span>LightGBM</span><span>SHAP</span><span>scikit-learn</span><span>spatial CV</span></div>
-      <div class="foot"><a class="go" href="https://github.com/Abheetsbabbar" target="_blank" rel="noopener">View code <svg width="14" height="14"><use href="#i-arrow"/></svg></a></div>
-    </article>
-  </div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-  <div class="how">
-    <div class="step"><div class="ico"><svg><use href="#i-q"/></svg></div><div><b>Ask the question</b><span>Data follows the problem</span></div></div>
-    <div class="step"><div class="ico"><svg><use href="#i-check"/></svg></div><div><b>Test the pipeline</b><span>pytest · pandera · CI</span></div></div>
-    <div class="step"><div class="ico"><svg><use href="#i-flag"/></svg></div><div><b>Report the limits</b><span>Backtests · model cards</span></div></div>
+      <div class="k"><h3>Self-harm drivers</h3></div>
+      <div class="tags"><span>LightGBM</span><span>SHAP</span><span>spatial CV</span></div>
+    </a>
   </div>
 </div></section>
 
 <section class="band" id="journey" style="padding-top:0"><div class="wrap">
   <h2>Journey</h2>
   <div class="tl">
-    <div class="node"><span class="when">2019 – 2022</span><b>Diploma, Computer Science</b><span>Mehr Chand Polytechnic · 80%</span></div>
-    <div class="node"><span class="when">2022 – 2026</span><b>BTech, Computer Science</b><span>Guru Nanak Dev University</span></div>
-    <div class="node"><span class="when">Jan – Jul 2026</span><b>SDET Intern, Twinline</b><span>Built the whole test automation framework</span><span class="badge">Full-time offer</span></div>
-    <div class="node now"><span class="when">Sep 2026 – now</span><b>MSc Data Science</b><span>University of Surrey, with placement year</span></div>
-    <div class="node next"><span class="when">2027</span><b>Your team?</b><span>12-month data analyst placement</span></div>
+    <div class="node"><span class="when">2022</span><b>Diploma, CSE</b></div>
+    <div class="node"><span class="when">2026</span><b>BTech, CSE</b></div>
+    <div class="node"><span class="when">2026</span><b>SDET, Twinline</b><span class="badge">Full-time offer</span></div>
+    <div class="node now"><span class="when">Now</span><b>MSc, Surrey</b></div>
+    <div class="node next"><span class="when">2027</span><b>Your team?</b></div>
   </div>
 </div></section>
 
 <section class="band" id="skills" style="padding-top:0"><div class="wrap">
   <h2>Toolkit</h2>
-  <div class="skills">
-    <div class="sk" style="--c:var(--lime)"><h3><i></i>Code</h3><div class="bdg"><span>Python</span><span>SQL</span><span>Java</span><span>JavaScript</span></div></div>
-    <div class="sk" style="--c:var(--vio)"><h3><i></i>Analysis &amp; ML</h3><div class="bdg"><span>pandas</span><span>scikit-learn</span><span>statsmodels</span><span>LightGBM</span><span>SHAP</span><span>Forecasting</span></div></div>
-    <div class="sk" style="--c:var(--peach)"><h3><i></i>Data &amp; viz</h3><div class="bdg"><span>DuckDB</span><span>MySQL</span><span>Streamlit</span><span>Plotly</span><span>GeoPandas</span></div></div>
-    <div class="sk" style="--c:var(--lime)"><h3><i></i>Quality</h3><div class="bdg"><span>pytest</span><span>pandera</span><span>GitHub Actions</span><span>Selenium</span><span>Git</span></div></div>
+  <div class="cloud">
+    <span style="--c:var(--lime)">Python</span><span style="--c:var(--lime)">SQL</span><span style="--c:var(--vio)">pandas</span><span style="--c:var(--vio)">scikit-learn</span><span style="--c:var(--vio)">LightGBM</span><span style="--c:var(--vio)">SHAP</span><span style="--c:var(--vio)">Forecasting</span><span style="--c:var(--peach)">DuckDB</span><span style="--c:var(--peach)">Streamlit</span><span style="--c:var(--peach)">Plotly</span><span style="--c:var(--peach)">GeoPandas</span><span style="--c:var(--lime)">pytest</span><span style="--c:var(--lime)">pandera</span><span style="--c:var(--lime)">GitHub Actions</span><span style="--c:var(--lime)">Selenium</span><span style="--c:var(--lime)">Java</span>
   </div>
   <div class="extra">
-    <div class="ex"><svg><use href="#i-star"/></svg><div><b>Most Innovative Idea Award</b><span>VIZAR AR prototype · 2024</span></div></div>
-    <div class="ex"><svg><use href="#i-users"/></svg><div><b>Co-founded Escape Club</b><span>50+ members · 2024</span></div></div>
-    <div class="ex"><svg><use href="#i-cal"/></svg><div><b>Available 2027</b><span>12-month placement</span></div></div>
+    <div class="ex"><svg><use href="#i-star"/></svg><b>Innovation award, 2024</b></div>
+    <div class="ex"><svg><use href="#i-users"/></svg><b>Club co-founder, 50+ members</b></div>
   </div>
 </div></section>
 
